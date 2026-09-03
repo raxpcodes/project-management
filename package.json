@@ -1,0 +1,21 @@
+{
+  "name": "projmanagement",
+  "version": "1.0.0",
+  "description": "a project management application for begineers",
+  "keywords": [
+    "hitesh_bhai",
+    "backend",
+    "api",
+    "authorization"
+  ],
+  "license": "ISC",
+  "author": "raxpcodes",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js"
+  },
+  "devDependencies": {
+    "prettier": "3.9.6"
+  }
+}
