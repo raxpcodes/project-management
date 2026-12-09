@@ -29,6 +29,7 @@ app.use(cors({
 
 import healthCheckRouter from "./routes/healthcheck.route.js"
 import authRouter from "./routes/auth.route.js"  //since a default import have no name , we can actually name it anything.
+import projectRouter  from "./routes/project.routes.js"
 import cookieParser from "cookie-parser";
 app.use(cookieParser())
 
