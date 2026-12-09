@@ -25,7 +25,7 @@ app.use(cors({
 }))  //to enable cross orign resource exchange.
 
 
-//import the routes 
+//import the routes
 
 import healthCheckRouter from "./routes/healthcheck.route.js"
 import authRouter from "./routes/auth.route.js"  //since a default import have no name , we can actually name it anything.
@@ -33,10 +33,12 @@ import cookieParser from "cookie-parser";
 app.use(cookieParser())
 
 
-app.use("/api/v1/healthcheck" , healthCheckRouter) 
-app.use("/api/v1/auth" , authRouter) 
+app.use("/api/v1/healthcheck", healthCheckRouter);
+app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/projects", projectRouter);
 
-//since the authRouter itself is  "/register", registerUser, so it (app.use) basically is adding a prefix to it , so the whole thing becomes "/api/v1/auth"  +  "/register"  =  /api/v1/auth/register , similarily for /healthCheck , the prefix was "/" 
+
+//since the authRouter itself is  "/register", registerUser, so it (app.use) basically is adding a prefix to it , so the whole thing becomes "/api/v1/auth"  +  "/register"  =  /api/v1/auth/register , similarily for /healthCheck , the prefix was "/"
 
 
 app.get("/",(req,res)=>{
