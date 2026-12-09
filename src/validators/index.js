@@ -1,6 +1,7 @@
 //This is the actual custom validator 
 
 import { body } from "express-validator"
+import { AvailableUserRoles } from "../utils/constants.js";
 
 
 const userRegisterValidate = ()=>{
@@ -50,7 +51,58 @@ const userLoginValidate = ()=>{
             .isLowercase()
             .isLength({min : 3})
         
-    ]
-}
+  ];
+};
 
-export {userRegisterValidate , userLoginValidate}
+const createProjectValidator = () => {
+  return [
+    body("name").trim().notEmpty().withMessage("Name is required"),
+    body("description").optional().trim(),
+  ];
+};
+
+const addMembersToProjectValidator = () => {
+  return [
+    body("email")
+      .trim()
+      .notEmpty()
+      .withMessage("Email is required")
+      .isEmail()
+      .withMessage("Email is invalid"),
+    body("role")
+      .notEmpty()
+      .withMessage("Role is required")
+      .isIn(AvailableUserRoles)
+      .withMessage("Invalid Role"),
+  ];
+};
+
+const updateProjectValidator = () => {
+  return [
+    body("name")
+      .optional()
+      .trim()
+      .notEmpty()
+      .withMessage("Name can't be empty"),
+    body("description").optional().trim(),
+  ];
+};
+
+const updateMemberRoleValidator = () => {
+  return [
+    body("newRole")
+      .notEmpty()
+      .withMessage("Role cannot be empty")
+      .isIn(AvailableUserRoles)
+      .withMessage("Invalid Role"),
+  ];
+};
+
+export {
+  userRegisterValidate,
+  userLoginValidate,
+  createProjectValidator,
+  addMembersToProjectValidator,
+  updateMemberRoleValidator,
+  updateProjectValidator,
+};
