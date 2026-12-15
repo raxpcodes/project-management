@@ -4,7 +4,7 @@ import { ProjectMember } from "../models/projectMembers.models.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/api-response.js";
 import { apiError } from "../utils/api-error.js";
-import mongoose, { mongo, Mongoose, Schema } from "mongoose";
+import mongoose  from "mongoose";
 import { AvailableUserRoles, UserRolesEnum } from "../utils/constants.js";
 
 const getProjects = asyncHandler(async (req, res) => {
